@@ -1,6 +1,7 @@
 package timeline
 
 import (
+	"sort"
 	"time"
 
 	"log-timeline/internal/parse"
@@ -19,6 +20,9 @@ type Timeline struct {
 
 func Build(entries []parse.Entry, gapThreshold time.Duration) Timeline {
 	sorted := append([]parse.Entry(nil), entries...)
+	sort.SliceStable(sorted, func(i, j int) bool {
+		return sorted[i].TS.Before(sorted[j].TS)
+	})
 	tl := Timeline{Entries: sorted}
 	if len(sorted) < 2 {
 		return tl
